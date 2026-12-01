@@ -25,6 +25,9 @@ A lean, high-signal AI coding agent skill pack for modern frontend engineering. 
 ├── AGENTS.md                                      # Minimal always-loaded agent entry point (~240 tok)
 ├── README.md
 ├── VERSION                                        # 2.0.0
+├── package.json                                   # Zero-dependency npx CLI metadata
+├── bin/
+│   └── cli.mjs                                    # Cross-platform skill installer CLI
 └── skills/
     ├── modern-web-platform/
     │   ├── SKILL.md                               # Legacy -> Baseline API table + CLI lookup
@@ -55,19 +58,38 @@ A lean, high-signal AI coding agent skill pack for modern frontend engineering. 
 
 ## Installation
 
-### 1. Add Skills to Your Agent
+### Option 1: Via Universal Agent Skills CLI *(Recommended)*
 
-Copy the `skills/` folders into your tool's skill directory:
+Works out of the box with Antigravity, Claude Code, Codex, Cursor, Copilot, and other Agent Skills-compatible tools:
 
-- **Antigravity / Universal Agent Skills:** `.agents/skills/` (project) or `~/.agents/skills/` (global)
-- **Claude Code:** `.claude/skills/` (project) or `~/.claude/skills/` (global)
-- **Codex / Cursor / Other Agents:** copy into your configured skills path or reference from your agent instructions file.
+```bash
+npx skills add StephenThuan30/modern-frontend-engineering
+```
 
-### 2. Add the Entry Point
+### Option 2: Direct `npx` Installer from GitHub *(Zero dependencies, no npm publish required)*
 
-Append the contents of [`AGENTS.md`](AGENTS.md) to your repository's root `AGENTS.md` or `CLAUDE.md`.
+```bash
+# Install into current project's .agents/skills/
+npx github:StephenThuan30/modern-frontend-engineering install
 
-### 3. Pair with Google Chrome's Modern Web Guidance CLI *(Recommended)*
+# Install globally into ~/.agents/skills/
+npx github:StephenThuan30/modern-frontend-engineering install --global
+
+# Install for Claude Code (.claude/skills/) + append AGENTS.md
+npx github:StephenThuan30/modern-frontend-engineering install --target claude --with-agents-md
+
+# Install into both .agents/skills/ and .claude/skills/
+npx github:StephenThuan30/modern-frontend-engineering install --target all
+
+# List available skills
+npx github:StephenThuan30/modern-frontend-engineering list
+```
+
+### Option 3: Manual Copy
+
+Copy `skills/*` into `.agents/skills/` (or `.claude/skills/`) and append [`AGENTS.md`](AGENTS.md) to your repository's root `AGENTS.md` / `CLAUDE.md`.
+
+### Pair with Google Chrome's Modern Web Guidance CLI *(Recommended)*
 
 The `modern-web-platform` skill integrates directly with Chrome's official CLI for live guide lookups and legacy codebase scans:
 
