@@ -1,0 +1,38 @@
+{
+  "name": "modern-frontend-engineering",
+  "version": "2.0.0",
+  "description": "Lean, Baseline-first frontend engineering skill pack for AI coding agents, aligned with GoogleChrome/modern-web-guidance.",
+  "type": "module",
+  "bin": {
+    "modern-frontend-engineering": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "AGENTS.md",
+    "README.md",
+    "VERSION"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StephenThuan30/modern-frontend-engineering.git"
+  },
+  "homepage": "https://github.com/StephenThuan30/modern-frontend-engineering#readme",
+  "bugs": {
+    "url": "https://github.com/StephenThuan30/modern-frontend-engineering/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "frontend",
+    "modern-web-guidance",
+    "baseline",
+    "claude-code",
+    "antigravity",
+    "codex"
+  ],
+  "license": "MIT"
+}
